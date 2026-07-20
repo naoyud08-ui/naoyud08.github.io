@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartLunch | Configuración</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo"><img src="./img/SmartLunch.png" class="logo-sidebar" alt="SmartLunch"> <span>SmartLunch</span></div>
+      <ul>
+        <li><a href="./index.html" data-module="inicio"></a></li>
+        <li><a href="./favoritos.html" data-module="favoritos"></a></li>
+        <li><a href="./historial.html" data-module="historial"></a></li>
+        <li class="active"><a href="./configuracion.html" data-module="configuracion"></a></li>
+        <li><a href="./intranet.html" data-module="intranet"></a></li>
+        <li><a href="#" data-action="logout" onclick="cerrarSesion(); return false;"></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="footer-brand">
+          <img class="footer-logo" alt="">
+          <span data-config="siteName"></span>
+        </div>
+        <span class="footer-version" data-config="footerVersion"></span>
+      </div>      
+    </aside>
+
+    <main class="main">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Tu cuenta</p>
+            <h2>Configuración</h2>
+          </div>
+        </div>
+
+        <div class="config-grid">
+          <article class="card config-hero">
+            <div class="config-avatar" id="avatar-inicial">U</div>
+            <div class="config-user-info">
+              <h3 id="perfil-nombre">-</h3>
+              <p id="perfil-rol">-</p>
+              <p id="perfil-correo">-</p>
+            </div>
+          </article>
+
+          <article class="card config-card">
+            <h3>🎨 Apariencia</h3>
+            <p class="muted-text">Cambia el tema para adaptar la interfaz a tu preferencia.</p>
+            <div class="btn-row">
+              <button class="btn-primary" onclick="cambiarTema('oscuro')">🌙 Oscuro</button>
+              <button class="btn-secondary" onclick="cambiarTema('claro')">☀️ Claro</button>
+            </div>
+          </article>
+
+          <article class="card config-card">
+            <h3>📧 Correo</h3>
+            <form id="form-cambiar-correo" class="form-stack compact-form">
+              <input type="email" id="nuevo-email" placeholder="Nuevo correo" required>
+              <button class="btn-primary" type="submit">Actualizar correo</button>
+            </form>
+          </article>
+
+          <article class="card config-card">
+            <h3>🔐 Contraseña</h3>
+            <form id="form-cambiar-password" class="form-stack compact-form">
+              <input type="password" id="password-actual" placeholder="Contraseña actual" required>
+              <input type="password" id="password-nueva" placeholder="Nueva contraseña" required>
+              <input type="password" id="password-confirmar" placeholder="Confirmar contraseña" required>
+              <button class="btn-primary" type="submit">Cambiar contraseña</button>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./variables.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

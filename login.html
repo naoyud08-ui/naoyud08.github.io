@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartLunch | Login</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <img src="./img/SmartLunch.png" alt="SmartLunch" class="login-logo">
+      <h2 id="login-title">Bienvenido a SmartLunch</h2>
+      <p id="login-subtitle" class="login-subtitle">Inicia sesión para pedir, guardar favoritos y gestionar tus compras.</p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" placeholder="administrador o tu usuario" autocomplete="username">
+        </div>
+
+        <div class="form-group" id="registro-extra" style="display:none;">
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" placeholder="tu@correo.com" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="clave">Contraseña</label>
+          <input type="password" id="clave" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <button class="btn-primary btn-full" id="btn-principal" type="submit">Iniciar sesión</button>
+      </form>
+      <div class="login-footer" id="login-footer">
+        <p>¿Nuevo en SmartLunch?</p>
+        <a href="#" onclick="cambiarModoRegistro(event);">Crear una cuenta</a>
+      </div>
+      <div class="helper-box">Acceso demo: administrador / admin123</div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

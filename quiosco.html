@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartLunch | Intranet</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo"><img src="./img/SmartLunch.png" class="logo-sidebar" alt="SmartLunch"> <span>SmartLunch</span></div>
+      <ul>
+        <li><a href="./index.html">🏠 Inicio</a></li>
+        <li><a href="./favoritos.html">⭐ Favoritos</a></li>
+        <li><a href="./historial.html">📋 Historial</a></li>
+        <li><a href="./configuracion.html">⚙️ Configuración</a></li>
+        <li class="active"><a href="./intranet.html">🧑‍💼 Intranet</a></li>
+        <li><a href="#" onclick="cerrarSesion(); return false;">🚪 Cerrar sesión</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="footer-brand">
+          <img class="footer-logo" alt="">
+          <span data-config="siteName"></span>
+        </div>
+        <span class="footer-version" data-config="footerVersion"></span>
+      </div>      
+    </aside>
+
+    <main class="main">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Administración</p>
+            <h2>Intranet SmartLunch</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><h3>Pedidos pendientes</h3><p id="stats-pendientes">0</p></article>
+          <article class="stat-card"><h3>Productos activos</h3><p id="stats-productos">0</p></article>
+          <article class="stat-card"><h3>Usuarios</h3><p id="stats-usuarios">0</p></article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>🛒 Pedidos recibidos</h3>
+            <ul id="pedidos-lista" class="timeline"></ul>
+          </article>
+          <article class="card">
+            <h3>➕ Agregar producto</h3>
+            <form id="producto-form" class="form-stack">
+              <input type="text" id="nuevoNombre" placeholder="Nombre del producto" required>
+              <input type="number" id="nuevoPrecio" placeholder="Precio" step="0.01" required>
+              <select id="nuevaCategoria">
+                <option value="sandwich">Sándwich</option>
+                <option value="bebida">Bebida</option>
+                <option value="snack">Snack</option>
+                <option value="fruta">Fruta</option>
+              </select>
+              <input type="number" id="nuevoStock" placeholder="Stock inicial" min="0" required>
+              <input type="file" id="nuevaImagen" accept="image/*">
+              <button class="btn-primary" type="submit">Guardar producto</button>
+            </form>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <article class="card">
+            <h3>📦 Inventario</h3>
+            <div id="inventario-lista" class="inventory-list"></div>
+          </article>
+          <article class="card">
+            <h3>👥 Usuarios</h3>
+            <div id="usuarios-lista" class="inventory-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>
